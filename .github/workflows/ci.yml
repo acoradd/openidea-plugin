@@ -89,3 +89,62 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: dist/*.oiplugin
+
+  # Après la release d'un tag, ajoute la version au registre communautaire
+  # (l0ng-ai/openidea-plugins) par une pull request depuis le fork acoradd/openidea-plugins.
+  # Une seule PR ouverte par plugin : la branche est reprise du registre à jour à chaque
+  # version, et la PR existante est mise à jour au lieu d'en ouvrir une autre.
+  registry:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      GH_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
+      UPSTREAM: l0ng-ai/openidea-plugins
+      FORK: acoradd/openidea-plugins
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: plugins
+          path: dist
+
+      - name: Pull request vers le registre
+        run: |
+          [ -n "$GH_TOKEN" ] || { echo "::warning::Le secret REGISTRY_TOKEN n'est pas défini, pas de PR vers le registre"; exit 0; }
+          plugin="${GITHUB_REF_NAME%-v*}"
+          version="${GITHUB_REF_NAME##*-v}"
+          id="acoradd.$plugin"
+          pkg="$id-$version.oiplugin"
+          test -f "dist/$pkg" || { echo "::error::Paquet dist/$pkg introuvable"; exit 1; }
+          sha=$(sha256sum "dist/$pkg" | cut -d' ' -f1)
+          url="https://github.com/$GITHUB_REPOSITORY/releases/download/$GITHUB_REF_NAME/$pkg"
+
+          # Le fork suit le registre, puis la branche du plugin repart de son état actuel.
+          gh repo sync "$FORK" --source "$UPSTREAM" --branch main
+          git clone -q --depth 1 "https://x-access-token:${GH_TOKEN}@github.com/$FORK.git" registry
+          cd registry
+          file="plugins/$id.toml"
+          test -f "$file" || { echo "::warning::$file n'est pas encore dans le registre (première PR non fusionnée), pas de PR"; exit 0; }
+          if grep -q "^version = \"$version\"$" "$file"; then
+            echo "La version $version de $id est déjà dans le registre"
+            exit 0
+          fi
+
+          branch="$id"
+          git switch -q -c "$branch"
+          printf '\n[[versions]]\nversion = "%s"\npackage = "%s"\nsha256 = "%s"\n' "$version" "$url" "$sha" >> "$file"
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -am "$id $version"
+          git push -q -f origin "$branch"
+
+          title="$id $version"
+          body="Version $version de \`$id\`, construite et signée par GitHub Actions : $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/tag/$GITHUB_REF_NAME"
+          pr=$(gh pr list --repo "$UPSTREAM" --head "$branch" --author acoradd --state open --json number --jq '.[0].number // empty')
+          if [ -n "$pr" ]; then
+            gh pr edit "$pr" --repo "$UPSTREAM" --title "$title" --body "$body"
+            echo "PR #$pr mise à jour" >> "$GITHUB_STEP_SUMMARY"
+          else
+            gh pr create --repo "$UPSTREAM" --base main --head "acoradd:$branch" --title "$title" --body "$body" >> "$GITHUB_STEP_SUMMARY"
+          fi
