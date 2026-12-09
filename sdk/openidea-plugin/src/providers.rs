@@ -122,10 +122,7 @@ pub struct CompletionList {
 
 impl From<Vec<CompletionItem>> for CompletionList {
     fn from(items: Vec<CompletionItem>) -> Self {
-        Self {
-            items,
-            incomplete: false,
-        }
+        Self { items, incomplete: false }
     }
 }
 
@@ -180,12 +177,7 @@ pub struct LineMarker {
 /// What a plugin provides in the editor. Only the kinds declared in
 /// `plugin.toml` are ever called; the defaults return nothing.
 pub trait Providers {
-    fn completion(
-        &mut self,
-        _doc: &Document,
-        _at: Position,
-        _trigger: Option<&str>,
-    ) -> Vec<CompletionItem> {
+    fn completion(&mut self, _doc: &Document, _at: Position, _trigger: Option<&str>) -> Vec<CompletionItem> {
         Vec::new()
     }
 
@@ -193,12 +185,7 @@ pub trait Providers {
     /// instead of `completion` once registered with
     /// `register_plugin!(T, providers, completion_list)`; by default it returns
     /// `completion`'s items, complete.
-    fn completion_list(
-        &mut self,
-        doc: &Document,
-        at: Position,
-        trigger: Option<&str>,
-    ) -> CompletionList {
+    fn completion_list(&mut self, doc: &Document, at: Position, trigger: Option<&str>) -> CompletionList {
         self.completion(doc, at, trigger).into()
     }
 
@@ -216,11 +203,7 @@ pub trait Providers {
     /// window, excluding the wait from that budget. Dismissal returns `None`
     /// (or `false` for `confirm`); return `Error::Cancelled` or no edits to stop.
     /// Other command/event-only APIs remain unavailable.
-    fn resolve_code_action(
-        &mut self,
-        _doc: &Document,
-        action: CodeAction,
-    ) -> Result<CodeAction, crate::Error> {
+    fn resolve_code_action(&mut self, _doc: &Document, action: CodeAction) -> Result<CodeAction, crate::Error> {
         Ok(action)
     }
 
@@ -249,18 +232,9 @@ pub struct ResolvableCompletionList {
 
 /// Lazy completion resolution provider (API 1.21): register with `register_plugin!(T, completion_resolve)`.
 pub trait CompletionResolveProvider {
-    fn completion(
-        &mut self,
-        _doc: &Document,
-        _at: Position,
-        _trigger: Option<&str>,
-    ) -> ResolvableCompletionList;
+    fn completion(&mut self, _doc: &Document, _at: Position, _trigger: Option<&str>) -> ResolvableCompletionList;
 
-    fn resolve(
-        &mut self,
-        _doc: &Document,
-        item: ResolvableCompletionItem,
-    ) -> Result<CompletionItem, crate::Error> {
+    fn resolve(&mut self, _doc: &Document, item: ResolvableCompletionItem) -> Result<CompletionItem, crate::Error> {
         Ok(item.item)
     }
 }

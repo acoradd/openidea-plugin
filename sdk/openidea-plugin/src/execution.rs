@@ -214,10 +214,7 @@ pub enum Debugger {
     /// (`dotnet`, `node`, `python`, `go` or `native`) the run starts, optionally only one whose
     /// command line contains `command_contains`.
     #[serde(rename_all = "camelCase")]
-    AttachChild {
-        kind: String,
-        command_contains: Option<String>,
-    },
+    AttachChild { kind: String, command_contains: Option<String> },
 }
 
 /// A run configuration with an environment and a debugger (API 1.10).
@@ -272,8 +269,7 @@ pub trait LaunchConfigurations {
 /// Supplies complete project configurations with environment, debugger, and output mode (API 1.18);
 /// register with `execution_configurations` instead of `launch_configurations` or `run_configurations`.
 pub trait ExecutionConfigurations {
-    fn execution_configurations(&mut self, project_root: &str)
-    -> Vec<PluginExecutionConfiguration>;
+    fn execution_configurations(&mut self, project_root: &str) -> Vec<PluginExecutionConfiguration>;
 }
 /// Parses bounded test output batches; register with test_results.
 pub trait TestResults {
@@ -302,12 +298,8 @@ impl crate::Event {
         self.execution_event("content-tab-action")
     }
     fn execution_event<T: serde::de::DeserializeOwned>(&self, expected: &str) -> Option<T> {
-        let Self::Other { kind, data } = self else {
-            return None;
-        };
-        (kind == expected)
-            .then(|| serde_json::from_str(data).ok())
-            .flatten()
+        let Self::Other { kind, data } = self else { return None };
+        (kind == expected).then(|| serde_json::from_str(data).ok()).flatten()
     }
 }
 
@@ -360,11 +352,7 @@ impl From<PluginRunTarget> for PluginRunTargetWithOverrides {
             commands: target
                 .commands
                 .into_iter()
-                .map(|(name, args)| PluginCommandOverride {
-                    name,
-                    args,
-                    workdir_args: None,
-                })
+                .map(|(name, args)| PluginCommandOverride { name, args, workdir_args: None })
                 .collect(),
         }
     }
@@ -412,12 +400,7 @@ pub trait RunAnything {
 /// Optional pre-launch validation; register with `run_target_validation`.
 pub trait RunTargetValidation {
     /// Refuse with a user-facing explanation, or allow with `Ok(())`.
-    fn validate(
-        &mut self,
-        project: &str,
-        target_id: &str,
-        launch: &RunTargetLaunch,
-    ) -> Result<(), String>;
+    fn validate(&mut self, project: &str, target_id: &str, launch: &RunTargetLaunch) -> Result<(), String>;
 }
 
 /// A completion for a field of one of the plugin's own run configurations (API 1.18).

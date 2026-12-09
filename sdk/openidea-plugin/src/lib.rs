@@ -63,9 +63,7 @@ pub mod views;
 
 pub use host::{Invocation, Project, Task, TextEditor};
 pub use language_features::{HoverAction, HoverActions};
-pub use providers::{
-    CompletionResolveProvider, ResolvableCompletionItem, ResolvableCompletionList,
-};
+pub use providers::{CompletionResolveProvider, ResolvableCompletionItem, ResolvableCompletionList};
 pub use providers::{PrepareRename, RenameProvider};
 pub use types::*;
 
@@ -121,7 +119,7 @@ pub mod completion_list_bindings {
         export_macro_name: "__export_completion_list_world",
         default_bindings_module: "openidea_plugin::completion_list_bindings",
         with: {
-            "openidea:plugin/types@1.21.0": crate::bindings::openidea::plugin::types,
+            "openidea:plugin/types@1.22.0": crate::bindings::openidea::plugin::types,
         },
     });
 }
@@ -137,7 +135,7 @@ pub mod completion_resolve_bindings {
         export_macro_name: "__export_completion_resolve_world",
         default_bindings_module: "openidea_plugin::completion_resolve_bindings",
         with: {
-            "openidea:plugin/types@1.21.0": crate::bindings::openidea::plugin::types,
+            "openidea:plugin/types@1.22.0": crate::bindings::openidea::plugin::types,
         },
     });
 }
@@ -153,7 +151,7 @@ pub mod rename_bindings {
         export_macro_name: "__export_rename_world",
         default_bindings_module: "openidea_plugin::rename_bindings",
         with: {
-            "openidea:plugin/types@1.21.0": crate::bindings::openidea::plugin::types,
+            "openidea:plugin/types@1.22.0": crate::bindings::openidea::plugin::types,
         },
     });
 }
@@ -170,7 +168,7 @@ pub mod providers_bindings {
         export_macro_name: "__export_editor_providers_world",
         default_bindings_module: "openidea_plugin::providers_bindings",
         with: {
-            "openidea:plugin/types@1.21.0": crate::bindings::openidea::plugin::types,
+            "openidea:plugin/types@1.22.0": crate::bindings::openidea::plugin::types,
         },
     });
 }
@@ -187,10 +185,10 @@ pub mod views_bindings {
         export_macro_name: "__export_views_world",
         default_bindings_module: "openidea_plugin::views_bindings",
         with: {
-            "openidea:plugin/types@1.21.0": crate::bindings::openidea::plugin::types,
-            "openidea:plugin/workspace@1.21.0": crate::bindings::openidea::plugin::workspace,
-            "openidea:plugin/editor@1.21.0": crate::bindings::openidea::plugin::editor,
-            "openidea:plugin/invocation@1.21.0": crate::bindings::openidea::plugin::invocation,
+            "openidea:plugin/types@1.22.0": crate::bindings::openidea::plugin::types,
+            "openidea:plugin/workspace@1.22.0": crate::bindings::openidea::plugin::workspace,
+            "openidea:plugin/editor@1.22.0": crate::bindings::openidea::plugin::editor,
+            "openidea:plugin/invocation@1.22.0": crate::bindings::openidea::plugin::invocation,
         },
     });
 }
@@ -202,7 +200,7 @@ pub mod indexing_bindings {
         world: "indexing", path: "wit", pub_export_macro: true,
         export_macro_name: "__export_indexing_world",
         default_bindings_module: "openidea_plugin::indexing_bindings",
-        with: { "openidea:plugin/types@1.21.0": crate::bindings::openidea::plugin::types },
+        with: { "openidea:plugin/types@1.22.0": crate::bindings::openidea::plugin::types },
     });
 }
 
@@ -214,10 +212,10 @@ pub mod details_bindings {
         export_macro_name: "__export_details_world",
         default_bindings_module: "openidea_plugin::details_bindings",
         with: {
-            "openidea:plugin/types@1.21.0": crate::bindings::openidea::plugin::types,
-            "openidea:plugin/workspace@1.21.0": crate::bindings::openidea::plugin::workspace,
-            "openidea:plugin/editor@1.21.0": crate::bindings::openidea::plugin::editor,
-            "openidea:plugin/invocation@1.21.0": crate::bindings::openidea::plugin::invocation,
+            "openidea:plugin/types@1.22.0": crate::bindings::openidea::plugin::types,
+            "openidea:plugin/workspace@1.22.0": crate::bindings::openidea::plugin::workspace,
+            "openidea:plugin/editor@1.22.0": crate::bindings::openidea::plugin::editor,
+            "openidea:plugin/invocation@1.22.0": crate::bindings::openidea::plugin::invocation,
         },
     });
 }
@@ -229,7 +227,7 @@ pub mod semantic_bindings {
         world: "semantic-tokens", path: "wit", pub_export_macro: true,
         export_macro_name: "__export_semantic_tokens_world",
         default_bindings_module: "openidea_plugin::semantic_bindings",
-        with: { "openidea:plugin/types@1.21.0": crate::bindings::openidea::plugin::types },
+        with: { "openidea:plugin/types@1.22.0": crate::bindings::openidea::plugin::types },
     });
 }
 
@@ -241,8 +239,8 @@ pub mod diagnostics_bindings {
         export_macro_name: "__export_diagnostics_world",
         default_bindings_module: "openidea_plugin::diagnostics_bindings",
         with: {
-            "openidea:plugin/types@1.21.0": crate::bindings::openidea::plugin::types,
-            "openidea:plugin/diagnostics@1.21.0": crate::bindings::openidea::plugin::diagnostics,
+            "openidea:plugin/types@1.22.0": crate::bindings::openidea::plugin::types,
+            "openidea:plugin/diagnostics@1.22.0": crate::bindings::openidea::plugin::diagnostics,
         },
     });
 }
@@ -254,7 +252,7 @@ pub mod hover_bindings {
         world: "hover", path: "wit", pub_export_macro: true,
         export_macro_name: "__export_hover_world",
         default_bindings_module: "openidea_plugin::hover_bindings",
-        with: { "openidea:plugin/types@1.21.0": crate::bindings::openidea::plugin::types },
+        with: { "openidea:plugin/types@1.22.0": crate::bindings::openidea::plugin::types },
     });
 }
 
@@ -266,11 +264,11 @@ pub mod commit_checks_bindings {
         export_macro_name: "__export_commit_checks_world",
         default_bindings_module: "openidea_plugin::commit_checks_bindings",
         with: {
-            "openidea:plugin/types@1.21.0": crate::bindings::openidea::plugin::types,
-            "openidea:plugin/workspace@1.21.0": crate::bindings::openidea::plugin::workspace,
-            "openidea:plugin/editor@1.21.0": crate::bindings::openidea::plugin::editor,
-            "openidea:plugin/invocation@1.21.0": crate::bindings::openidea::plugin::invocation,
-            "openidea:plugin/commit@1.21.0": crate::bindings::openidea::plugin::commit,
+            "openidea:plugin/types@1.22.0": crate::bindings::openidea::plugin::types,
+            "openidea:plugin/workspace@1.22.0": crate::bindings::openidea::plugin::workspace,
+            "openidea:plugin/editor@1.22.0": crate::bindings::openidea::plugin::editor,
+            "openidea:plugin/invocation@1.22.0": crate::bindings::openidea::plugin::invocation,
+            "openidea:plugin/commit@1.22.0": crate::bindings::openidea::plugin::commit,
         },
     });
 }
@@ -282,7 +280,7 @@ pub mod inlay_bindings {
         world: "inlay-hints", path: "wit", pub_export_macro: true,
         export_macro_name: "__export_inlay_hints_world",
         default_bindings_module: "openidea_plugin::inlay_bindings",
-        with: { "openidea:plugin/types@1.21.0": crate::bindings::openidea::plugin::types },
+        with: { "openidea:plugin/types@1.22.0": crate::bindings::openidea::plugin::types },
     });
 }
 
@@ -293,7 +291,7 @@ pub mod syntax_decoration_bindings {
         world: "syntax-decorations", path: "wit", pub_export_macro: true,
         export_macro_name: "__export_syntax_decorations_world",
         default_bindings_module: "openidea_plugin::syntax_decoration_bindings",
-        with: { "openidea:plugin/types@1.21.0": crate::bindings::openidea::plugin::types },
+        with: { "openidea:plugin/types@1.22.0": crate::bindings::openidea::plugin::types },
     });
 }
 
@@ -304,7 +302,7 @@ pub mod file_actions_bindings {
         world: "file-actions-provider", path: "wit", pub_export_macro: true,
         export_macro_name: "__export_file_actions_world",
         default_bindings_module: "openidea_plugin::file_actions_bindings",
-        with: { "openidea:plugin/types@1.21.0": crate::bindings::openidea::plugin::types },
+        with: { "openidea:plugin/types@1.22.0": crate::bindings::openidea::plugin::types },
     });
 }
 
@@ -316,10 +314,10 @@ pub mod endpoints_bindings {
         export_macro_name: "__export_endpoints_world",
         default_bindings_module: "openidea_plugin::endpoints_bindings",
         with: {
-            "openidea:plugin/types@1.21.0": crate::bindings::openidea::plugin::types,
-            "openidea:plugin/workspace@1.21.0": crate::bindings::openidea::plugin::workspace,
-            "openidea:plugin/editor@1.21.0": crate::bindings::openidea::plugin::editor,
-            "openidea:plugin/invocation@1.21.0": crate::bindings::openidea::plugin::invocation,
+            "openidea:plugin/types@1.22.0": crate::bindings::openidea::plugin::types,
+            "openidea:plugin/workspace@1.22.0": crate::bindings::openidea::plugin::workspace,
+            "openidea:plugin/editor@1.22.0": crate::bindings::openidea::plugin::editor,
+            "openidea:plugin/invocation@1.22.0": crate::bindings::openidea::plugin::invocation,
         },
     });
 }
@@ -332,10 +330,10 @@ pub mod search_bindings {
         export_macro_name: "__export_search_world",
         default_bindings_module: "openidea_plugin::search_bindings",
         with: {
-            "openidea:plugin/types@1.21.0": crate::bindings::openidea::plugin::types,
-            "openidea:plugin/workspace@1.21.0": crate::bindings::openidea::plugin::workspace,
-            "openidea:plugin/editor@1.21.0": crate::bindings::openidea::plugin::editor,
-            "openidea:plugin/invocation@1.21.0": crate::bindings::openidea::plugin::invocation,
+            "openidea:plugin/types@1.22.0": crate::bindings::openidea::plugin::types,
+            "openidea:plugin/workspace@1.22.0": crate::bindings::openidea::plugin::workspace,
+            "openidea:plugin/editor@1.22.0": crate::bindings::openidea::plugin::editor,
+            "openidea:plugin/invocation@1.22.0": crate::bindings::openidea::plugin::invocation,
         },
     });
 }
@@ -348,17 +346,17 @@ pub mod project_view_bindings {
         export_macro_name: "__export_project_view_world",
         default_bindings_module: "openidea_plugin::project_view_bindings",
         with: {
-            "openidea:plugin/project-view-types@1.21.0": crate::bindings::openidea::plugin::project_view_types,
-            "openidea:plugin/types@1.21.0": crate::bindings::openidea::plugin::types,
-            "openidea:plugin/workspace@1.21.0": crate::bindings::openidea::plugin::workspace,
-            "openidea:plugin/editor@1.21.0": crate::bindings::openidea::plugin::editor,
-            "openidea:plugin/invocation@1.21.0": crate::bindings::openidea::plugin::invocation,
+            "openidea:plugin/project-view-types@1.22.0": crate::bindings::openidea::plugin::project_view_types,
+            "openidea:plugin/types@1.22.0": crate::bindings::openidea::plugin::types,
+            "openidea:plugin/workspace@1.22.0": crate::bindings::openidea::plugin::workspace,
+            "openidea:plugin/editor@1.22.0": crate::bindings::openidea::plugin::editor,
+            "openidea:plugin/invocation@1.22.0": crate::bindings::openidea::plugin::invocation,
         },
     });
 }
 
 /// The plugin API version this SDK targets.
-pub const API_VERSION: &str = "1.21";
+pub const API_VERSION: &str = "1.22";
 
 /// A plugin. One instance lives as long as the plugin's Wasm instance (until
 /// it is disabled, crashes or is reclaimed when idle).
@@ -375,12 +373,7 @@ pub trait Plugin: 'static {
     /// Runs one of the plugin's commands; `Ok(Some(text))` is shown to the user.
     /// A plain message (`Err("…".into())`, or `?` on a `String` error) is
     /// [`Error::Failed`]; return [`Error::Cancelled`] when the user gave up.
-    fn run_command(
-        &mut self,
-        id: &str,
-        ctx: &Invocation,
-        arg: Option<&str>,
-    ) -> Result<Option<String>, Error>;
+    fn run_command(&mut self, id: &str, ctx: &Invocation, arg: Option<&str>) -> Result<Option<String>, Error>;
 
     /// A batch of subscribed events (see [`host::subscribe`]), oldest first.
     fn handle_events(&mut self, _events: &[Event], _ctx: &Invocation) {}
@@ -1012,9 +1005,7 @@ pub mod __rt {
         INSTANCE.with(|cell| {
             let mut slot = cell.borrow_mut();
             let plugin = slot.get_or_insert_with(|| Box::new(T::default()));
-            f(plugin
-                .downcast_mut::<T>()
-                .expect("one plugin type per component"))
+            f(plugin.downcast_mut::<T>().expect("one plugin type per component"))
         })
     }
 
@@ -1067,12 +1058,7 @@ pub mod __rt {
     }
 
     fn doc(d: w::Document) -> p::Document {
-        p::Document {
-            path: d.path,
-            language: d.language,
-            version: d.version,
-            text: d.text,
-        }
+        p::Document { path: d.path, language: d.language, version: d.version, text: d.text }
     }
 
     fn at(p: b::types::Position) -> crate::Position {
@@ -1080,10 +1066,7 @@ pub mod __rt {
     }
 
     fn loc(l: crate::Location) -> b::types::Location {
-        b::types::Location {
-            path: l.path,
-            range: crate::host::__range_to(l.range),
-        }
+        b::types::Location { path: l.path, range: crate::host::__range_to(l.range) }
     }
 
     pub fn completion<T: Plugin + p::Providers + Default>(
@@ -1102,21 +1085,12 @@ pub mod __rt {
         d: crate::completion_list_bindings::exports::openidea::plugin::completion_list_provider::Document,
         pos: b::types::Position,
         trigger: Option<String>,
-    ) -> crate::completion_list_bindings::exports::openidea::plugin::completion_list_provider::CompletionList{
+    ) -> crate::completion_list_bindings::exports::openidea::plugin::completion_list_provider::CompletionList {
         use crate::completion_list_bindings::exports::openidea::plugin::completion_list_provider as cl;
-        let d = p::Document {
-            path: d.path,
-            language: d.language,
-            version: d.version,
-            text: d.text,
-        };
+        let d = p::Document { path: d.path, language: d.language, version: d.version, text: d.text };
         let list = with::<T, _>(|x| x.completion_list(&d, at(pos), trigger.as_deref()));
         cl::CompletionList {
-            items: list
-                .items
-                .into_iter()
-                .map(|i| completion_item!(cl, i))
-                .collect(),
+            items: list.items.into_iter().map(|i| completion_item!(cl, i)).collect(),
             incomplete: list.incomplete,
         }
     }
@@ -1128,21 +1102,13 @@ pub mod __rt {
     ) -> crate::completion_resolve_bindings::exports::openidea::plugin::completion_resolve_provider::ResolvableCompletionList
 {
         use crate::completion_resolve_bindings::exports::openidea::plugin::completion_resolve_provider as cr;
-        let d = p::Document {
-            path: d.path,
-            language: d.language,
-            version: d.version,
-            text: d.text,
-        };
+        let d = p::Document { path: d.path, language: d.language, version: d.version, text: d.text };
         let list = with::<T, _>(|x| x.completion(&d, at(pos), trigger.as_deref()));
         cr::ResolvableCompletionList {
             items: list
                 .items
                 .into_iter()
-                .map(|r| cr::CompletionItemRef {
-                    item: completion_item!(cr, r.item),
-                    data: r.data,
-                })
+                .map(|r| cr::CompletionItemRef { item: completion_item!(cr, r.item), data: r.data })
                 .collect(),
             incomplete: list.incomplete,
         }
@@ -1154,14 +1120,9 @@ pub mod __rt {
     ) -> Result<
         crate::completion_resolve_bindings::exports::openidea::plugin::completion_resolve_provider::CompletionItem,
         b::types::Error,
-    >{
+    > {
         use crate::completion_resolve_bindings::exports::openidea::plugin::completion_resolve_provider as cr;
-        let d = p::Document {
-            path: d.path,
-            language: d.language,
-            version: d.version,
-            text: d.text,
-        };
+        let d = p::Document { path: d.path, language: d.language, version: d.version, text: d.text };
         let kind = r.item.kind.as_deref().and_then(|k| match k {
             "text" => Some(p::CompletionKind::Text),
             "method" => Some(p::CompletionKind::Method),
@@ -1205,61 +1166,37 @@ pub mod __rt {
                     .item
                     .additional_edits
                     .into_iter()
-                    .map(|e| crate::TextEdit {
-                        range: crate::host::__range_from(e.range),
-                        text: e.text,
-                    })
+                    .map(|e| crate::TextEdit { range: crate::host::__range_from(e.range), text: e.text })
                     .collect(),
             },
             data: r.data,
         };
-        with::<T, _>(|x| x.resolve(&d, req))
-            .map(|i| completion_item!(cr, i))
-            .map_err(error_out)
+        with::<T, _>(|x| x.resolve(&d, req)).map(|i| completion_item!(cr, i)).map_err(error_out)
     }
 
     pub fn prepare_rename<T: Plugin + p::RenameProvider + Default>(
         d: crate::rename_bindings::exports::openidea::plugin::rename_provider::Document,
         pos: b::types::Position,
-    ) -> Option<
-        crate::rename_bindings::exports::openidea::plugin::rename_provider::PrepareRenameResult,
-    > {
+    ) -> Option<crate::rename_bindings::exports::openidea::plugin::rename_provider::PrepareRenameResult> {
         use crate::rename_bindings::exports::openidea::plugin::rename_provider as wr;
-        let d = p::Document {
-            path: d.path,
-            language: d.language,
-            version: d.version,
-            text: d.text,
-        };
-        with::<T, _>(|x| x.prepare_rename(&d, at(pos))).map(|r| wr::PrepareRenameResult {
-            range: crate::host::__range_to(r.range),
-            placeholder: r.placeholder,
-        })
+        let d = p::Document { path: d.path, language: d.language, version: d.version, text: d.text };
+        with::<T, _>(|x| x.prepare_rename(&d, at(pos)))
+            .map(|r| wr::PrepareRenameResult { range: crate::host::__range_to(r.range), placeholder: r.placeholder })
     }
 
     pub fn rename<T: Plugin + p::RenameProvider + Default>(
         d: crate::rename_bindings::exports::openidea::plugin::rename_provider::Document,
         pos: b::types::Position,
         new_name: String,
-    ) -> Result<
-        Vec<crate::rename_bindings::exports::openidea::plugin::rename_provider::FileEdit>,
-        b::types::Error,
-    > {
+    ) -> Result<Vec<crate::rename_bindings::exports::openidea::plugin::rename_provider::FileEdit>, b::types::Error>
+    {
         use crate::rename_bindings::exports::openidea::plugin::rename_provider as wr;
-        let d = p::Document {
-            path: d.path,
-            language: d.language,
-            version: d.version,
-            text: d.text,
-        };
+        let d = p::Document { path: d.path, language: d.language, version: d.version, text: d.text };
         with::<T, _>(|x| x.rename(&d, at(pos), &new_name))
             .map(|files| {
                 files
                     .into_iter()
-                    .map(|(path, edits)| wr::FileEdit {
-                        path,
-                        edits: edits.into_iter().map(edit_out).collect(),
-                    })
+                    .map(|(path, edits)| wr::FileEdit { path, edits: edits.into_iter().map(edit_out).collect() })
                     .collect()
             })
             .map_err(error_out)
@@ -1281,10 +1218,7 @@ pub mod __rt {
         sel: b::types::Range,
     ) -> Vec<w::CodeAction> {
         let d = doc(d);
-        with::<T, _>(|x| x.code_actions(&d, crate::host::__range_from(sel)))
-            .into_iter()
-            .map(action_out)
-            .collect()
+        with::<T, _>(|x| x.code_actions(&d, crate::host::__range_from(sel))).into_iter().map(action_out).collect()
     }
 
     pub fn resolve_code_action<T: Plugin + p::Providers + Default>(
@@ -1292,16 +1226,11 @@ pub mod __rt {
         action: w::CodeAction,
     ) -> Result<w::CodeAction, b::types::Error> {
         let d = doc(d);
-        with::<T, _>(|x| x.resolve_code_action(&d, action_in(action)))
-            .map(action_out)
-            .map_err(error_out)
+        with::<T, _>(|x| x.resolve_code_action(&d, action_in(action))).map(action_out).map_err(error_out)
     }
 
     fn edit_out(e: crate::TextEdit) -> b::types::TextEdit {
-        b::types::TextEdit {
-            range: crate::host::__range_to(e.range),
-            text: e.text,
-        }
+        b::types::TextEdit { range: crate::host::__range_to(e.range), text: e.text }
     }
 
     fn action_out(a: p::CodeAction) -> w::CodeAction {
@@ -1312,10 +1241,7 @@ pub mod __rt {
             edits: a
                 .edits
                 .into_iter()
-                .map(|(path, edits)| w::FileEdit {
-                    path,
-                    edits: edits.into_iter().map(edit_out).collect(),
-                })
+                .map(|(path, edits)| w::FileEdit { path, edits: edits.into_iter().map(edit_out).collect() })
                 .collect(),
             data: a.data,
         }
@@ -1333,10 +1259,7 @@ pub mod __rt {
                     let edits = f
                         .edits
                         .into_iter()
-                        .map(|e| crate::TextEdit {
-                            range: crate::host::__range_from(e.range),
-                            text: e.text,
-                        })
+                        .map(|e| crate::TextEdit { range: crate::host::__range_from(e.range), text: e.text })
                         .collect();
                     (f.path, edits)
                 })
@@ -1350,22 +1273,14 @@ pub mod __rt {
         pos: b::types::Position,
     ) -> Vec<b::types::Location> {
         let d = doc(d);
-        with::<T, _>(|x| x.definition(&d, at(pos)))
-            .into_iter()
-            .map(loc)
-            .collect()
+        with::<T, _>(|x| x.definition(&d, at(pos))).into_iter().map(loc).collect()
     }
 
     pub fn line_markers<T: Plugin + p::Providers + Default>(d: w::Document) -> Vec<w::LineMarker> {
         let d = doc(d);
         with::<T, _>(|x| x.line_markers(&d))
             .into_iter()
-            .map(|m| w::LineMarker {
-                line: m.line,
-                icon: m.icon,
-                tooltip: m.tooltip,
-                target: m.target.map(loc),
-            })
+            .map(|m| w::LineMarker { line: m.line, icon: m.icon, tooltip: m.tooltip, target: m.target.map(loc) })
             .collect()
     }
 
@@ -1390,36 +1305,21 @@ pub mod __rt {
         };
         let e = with::<T, _>(|p| p.index(&doc));
         fn anchor(a: i::Anchor) -> w::Anchor {
-            w::Anchor {
-                key: a.key,
-                range: crate::host::__range_to(a.range),
-            }
+            w::Anchor { key: a.key, range: crate::host::__range_to(a.range) }
         }
         w::Edges {
             definitions: e.definitions.into_iter().map(anchor).collect(),
             references: e.references.into_iter().map(anchor).collect(),
-            aliases: e
-                .aliases
-                .into_iter()
-                .map(|a| w::Alias {
-                    prefix: a.prefix,
-                    target: a.target,
-                })
-                .collect(),
+            aliases: e.aliases.into_iter().map(|a| w::Alias { prefix: a.prefix, target: a.target }).collect(),
             markers: e.markers.into_iter().map(anchor).collect(),
         }
     }
 
     pub fn semantic_tokens<T: Plugin + crate::semantic_tokens::SemanticTokens + Default>(
         d: crate::semantic_bindings::exports::openidea::plugin::semantic_tokens_provider::Document,
-    ) -> Vec<crate::semantic_bindings::exports::openidea::plugin::semantic_tokens_provider::SemanticToken>{
+    ) -> Vec<crate::semantic_bindings::exports::openidea::plugin::semantic_tokens_provider::SemanticToken> {
         use crate::semantic_bindings::exports::openidea::plugin::semantic_tokens_provider as w;
-        let doc = crate::providers::Document {
-            path: d.path,
-            language: d.language,
-            version: d.version,
-            text: d.text,
-        };
+        let doc = crate::providers::Document { path: d.path, language: d.language, version: d.version, text: d.text };
         with::<T, _>(|p| p.semantic_tokens(&doc))
             .into_iter()
             .map(|t| w::SemanticToken {
@@ -1433,34 +1333,18 @@ pub mod __rt {
     pub fn diagnostics<T: Plugin + crate::diagnostics::DiagnosticsProvider + Default>(
         d: crate::diagnostics_bindings::exports::openidea::plugin::diagnostics_provider::Document,
     ) -> Vec<b::diagnostics::Diagnostic> {
-        let doc = crate::providers::Document {
-            path: d.path,
-            language: d.language,
-            version: d.version,
-            text: d.text,
-        };
-        with::<T, _>(|p| p.diagnostics(&doc))
-            .iter()
-            .map(crate::host::__diagnostic_to)
-            .collect()
+        let doc = crate::providers::Document { path: d.path, language: d.language, version: d.version, text: d.text };
+        with::<T, _>(|p| p.diagnostics(&doc)).iter().map(crate::host::__diagnostic_to).collect()
     }
 
     pub fn hover<T: Plugin + crate::hover::HoverProvider + Default>(
         d: crate::hover_bindings::exports::openidea::plugin::hover_provider::Document,
         pos: b::types::Position,
-    ) -> Option<crate::hover_bindings::exports::openidea::plugin::hover_provider::HoverContent>
-    {
+    ) -> Option<crate::hover_bindings::exports::openidea::plugin::hover_provider::HoverContent> {
         use crate::hover_bindings::exports::openidea::plugin::hover_provider as w;
-        let doc = crate::providers::Document {
-            path: d.path,
-            language: d.language,
-            version: d.version,
-            text: d.text,
-        };
-        with::<T, _>(|p| p.hover(&doc, at(pos))).map(|h| w::HoverContent {
-            markdown: h.markdown,
-            range: h.range.map(crate::host::__range_to),
-        })
+        let doc = crate::providers::Document { path: d.path, language: d.language, version: d.version, text: d.text };
+        with::<T, _>(|p| p.hover(&doc, at(pos)))
+            .map(|h| w::HoverContent { markdown: h.markdown, range: h.range.map(crate::host::__range_to) })
     }
 
     pub fn syntax_decorations<T: Plugin + crate::syntax_decorations::SyntaxDecorations + Default>(
@@ -1474,11 +1358,7 @@ pub mod __rt {
                 language: request.document.language,
                 version: request.document.version,
             },
-            ranges: request
-                .ranges
-                .into_iter()
-                .map(crate::host::__range_from)
-                .collect(),
+            ranges: request.ranges.into_iter().map(crate::host::__range_from).collect(),
             nodes: request
                 .nodes
                 .into_iter()
@@ -1494,10 +1374,7 @@ pub mod __rt {
             .map(|m| w::SyntaxMark {
                 range: crate::host::__range_to(m.range),
                 token: m.token,
-                foreground: m.foreground.map(|f| w::SyntaxForeground {
-                    dark: f.dark,
-                    light: f.light,
-                }),
+                foreground: m.foreground.map(|f| w::SyntaxForeground { dark: f.dark, light: f.light }),
             })
             .collect()
     }
@@ -1505,22 +1382,13 @@ pub mod __rt {
     pub fn inlay_hints<T: Plugin + crate::inlay_hints::InlayHints + Default>(
         d: crate::inlay_bindings::exports::openidea::plugin::inlay_hints_provider::Document,
         range: b::types::Range,
-    ) -> Vec<crate::inlay_bindings::exports::openidea::plugin::inlay_hints_provider::InlayHint>
-    {
+    ) -> Vec<crate::inlay_bindings::exports::openidea::plugin::inlay_hints_provider::InlayHint> {
         use crate::inlay_bindings::exports::openidea::plugin::inlay_hints_provider as w;
-        let doc = crate::providers::Document {
-            path: d.path,
-            language: d.language,
-            version: d.version,
-            text: d.text,
-        };
+        let doc = crate::providers::Document { path: d.path, language: d.language, version: d.version, text: d.text };
         with::<T, _>(|p| p.inlay_hints(&doc, crate::host::__range_from(range)))
             .into_iter()
             .map(|h| w::InlayHint {
-                position: b::types::Position {
-                    line: h.position.line,
-                    character: h.position.character,
-                },
+                position: b::types::Position { line: h.position.line, character: h.position.character },
                 label: h.label,
                 kind: h.kind.as_str().into(),
                 tooltip: h.tooltip,
@@ -1533,8 +1401,7 @@ pub mod __rt {
     pub fn file_actions<T: Plugin + crate::file_actions::FileActions + Default>(
         d: crate::file_actions_bindings::exports::openidea::plugin::file_actions::Document,
         sel: b::types::Range,
-    ) -> Vec<crate::file_actions_bindings::exports::openidea::plugin::file_actions::FileAction>
-    {
+    ) -> Vec<crate::file_actions_bindings::exports::openidea::plugin::file_actions::FileAction> {
         let doc = file_doc(d);
         let actions = with::<T, _>(|x| x.file_actions(&doc, crate::host::__range_from(sel)));
         actions.into_iter().map(file_action_out).collect()
@@ -1543,25 +1410,14 @@ pub mod __rt {
     pub fn resolve_file_action<T: Plugin + crate::file_actions::FileActions + Default>(
         d: crate::file_actions_bindings::exports::openidea::plugin::file_actions::Document,
         action: crate::file_actions_bindings::exports::openidea::plugin::file_actions::FileAction,
-    ) -> Result<
-        crate::file_actions_bindings::exports::openidea::plugin::file_actions::FileAction,
-        b::types::Error,
-    > {
+    ) -> Result<crate::file_actions_bindings::exports::openidea::plugin::file_actions::FileAction, b::types::Error>
+    {
         let doc = file_doc(d);
-        with::<T, _>(|x| x.resolve_file_action(&doc, file_action_in(action)))
-            .map(file_action_out)
-            .map_err(error_out)
+        with::<T, _>(|x| x.resolve_file_action(&doc, file_action_in(action))).map(file_action_out).map_err(error_out)
     }
 
-    fn file_doc(
-        d: crate::file_actions_bindings::exports::openidea::plugin::file_actions::Document,
-    ) -> p::Document {
-        p::Document {
-            path: d.path,
-            language: d.language,
-            version: d.version,
-            text: d.text,
-        }
+    fn file_doc(d: crate::file_actions_bindings::exports::openidea::plugin::file_actions::Document) -> p::Document {
+        p::Document { path: d.path, language: d.language, version: d.version, text: d.text }
     }
 
     fn file_action_out(
@@ -1577,33 +1433,19 @@ pub mod __rt {
                 .operations
                 .into_iter()
                 .map(|op| match op {
-                    f::FileOperation::Create {
-                        path,
-                        text,
-                        overwrite,
-                    } => w::FileOperation::Create(w::CreateFile {
-                        path,
-                        text,
-                        overwrite,
-                    }),
+                    f::FileOperation::Create { path, text, overwrite } => {
+                        w::FileOperation::Create(w::CreateFile { path, text, overwrite })
+                    }
                     f::FileOperation::Rename { from, to } => {
-                        w::FileOperation::Rename(w::RenameFile {
-                            path: from,
-                            new_path: to,
-                        })
+                        w::FileOperation::Rename(w::RenameFile { path: from, new_path: to })
                     }
-                    f::FileOperation::Delete { path } => {
-                        w::FileOperation::Delete(w::DeleteFile { path })
-                    }
+                    f::FileOperation::Delete { path } => w::FileOperation::Delete(w::DeleteFile { path }),
                 })
                 .collect(),
             edits: a
                 .edits
                 .into_iter()
-                .map(|(path, edits)| w::FileEdit {
-                    path,
-                    edits: edits.into_iter().map(edit_out).collect(),
-                })
+                .map(|(path, edits)| w::FileEdit { path, edits: edits.into_iter().map(edit_out).collect() })
                 .collect(),
             open: a.open,
             data: a.data,
@@ -1623,15 +1465,10 @@ pub mod __rt {
                 .operations
                 .into_iter()
                 .map(|op| match op {
-                    w::FileOperation::Create(c) => f::FileOperation::Create {
-                        path: c.path,
-                        text: c.text,
-                        overwrite: c.overwrite,
-                    },
-                    w::FileOperation::Rename(r) => f::FileOperation::Rename {
-                        from: r.path,
-                        to: r.new_path,
-                    },
+                    w::FileOperation::Create(c) => {
+                        f::FileOperation::Create { path: c.path, text: c.text, overwrite: c.overwrite }
+                    }
+                    w::FileOperation::Rename(r) => f::FileOperation::Rename { from: r.path, to: r.new_path },
                     w::FileOperation::Delete(d) => f::FileOperation::Delete { path: d.path },
                 })
                 .collect(),
@@ -1642,10 +1479,7 @@ pub mod __rt {
                     let edits = f
                         .edits
                         .into_iter()
-                        .map(|e| crate::TextEdit {
-                            range: crate::host::__range_from(e.range),
-                            text: e.text,
-                        })
+                        .map(|e| crate::TextEdit { range: crate::host::__range_from(e.range), text: e.text })
                         .collect();
                     (f.path, edits)
                 })
@@ -1692,12 +1526,7 @@ pub mod __rt {
             v::Body::List(items) => vt::Body::List(
                 items
                     .into_iter()
-                    .map(|i| vt::ListItem {
-                        key: i.key,
-                        label: i.label,
-                        icon: i.icon,
-                        detail: i.detail,
-                    })
+                    .map(|i| vt::ListItem { key: i.key, label: i.label, icon: i.icon, detail: i.detail })
                     .collect(),
             ),
             v::Body::Form(fields) => vt::Body::Form(
@@ -1732,12 +1561,7 @@ pub mod __rt {
             toolbar: view
                 .toolbar
                 .into_iter()
-                .map(|b| vt::Button {
-                    id: b.id,
-                    label: b.label,
-                    icon: b.icon,
-                    enabled: b.enabled,
-                })
+                .map(|b| vt::Button { id: b.id, label: b.label, icon: b.icon, enabled: b.enabled })
                 .collect(),
             body,
             status: view.status,
@@ -1750,13 +1574,8 @@ pub mod __rt {
         ctx: &b::invocation::Invocation,
     ) -> Result<vt::View, b::types::Error> {
         let ctx = Invocation::__new(ctx);
-        let viewport = viewport.map(|v| v::Viewport {
-            first_row: v.first_row,
-            rows: v.rows,
-        });
-        with::<T, _>(|p| p.render(&view, viewport, &ctx))
-            .map(view_out)
-            .map_err(error_out)
+        let viewport = viewport.map(|v| v::Viewport { first_row: v.first_row, rows: v.rows });
+        with::<T, _>(|p| p.render(&view, viewport, &ctx)).map(view_out).map_err(error_out)
     }
 
     pub fn mcp_call<T: Plugin + crate::McpProvider + Default>(
@@ -1772,23 +1591,15 @@ pub mod __rt {
         project: &str,
         prefix: &str,
         text: &str,
-    ) -> Vec<crate::run_anything_bindings::exports::openidea::plugin::run_anything_provider::RunAnythingItem>{
+    ) -> Vec<crate::run_anything_bindings::exports::openidea::plugin::run_anything_provider::RunAnythingItem> {
         use crate::run_anything_bindings::exports::openidea::plugin::run_anything_provider::RunAnythingItem as I;
         with::<T, _>(|p| p.suggest(project, prefix, text))
             .into_iter()
-            .map(|i| I {
-                label: i.label,
-                detail: i.detail,
-                line: i.line,
-            })
+            .map(|i| I { label: i.label, detail: i.detail, line: i.line })
             .collect()
     }
 
-    pub fn run_anything_run<T: Plugin + crate::RunAnything + Default>(
-        project: &str,
-        prefix: &str,
-        line: &str,
-    ) -> bool {
+    pub fn run_anything_run<T: Plugin + crate::RunAnything + Default>(project: &str, prefix: &str, line: &str) -> bool {
         with::<T, _>(|p| p.run(project, prefix, line))
     }
 
@@ -1832,7 +1643,7 @@ pub mod __rt {
 
     pub fn configurations<T: Plugin + crate::RunConfigurations + Default>(
         root: &str,
-    ) -> Vec<crate::run_configurations_bindings::exports::openidea::plugin::run_configurations::RunConfiguration>{
+    ) -> Vec<crate::run_configurations_bindings::exports::openidea::plugin::run_configurations::RunConfiguration> {
         use crate::run_configurations_bindings::exports::openidea::plugin::run_configurations::RunConfiguration as C;
         with::<T, _>(|p| p.configurations(root))
             .into_iter()
@@ -1865,13 +1676,9 @@ pub mod __rt {
                 env: l.env,
                 debugger: l.debugger.map(|d| match d {
                     crate::Debugger::Launch { language } => w::Debugger::Launch(language),
-                    crate::Debugger::AttachChild {
-                        kind,
-                        command_contains,
-                    } => w::Debugger::AttachChild(w::AttachChild {
-                        kind,
-                        command_contains,
-                    }),
+                    crate::Debugger::AttachChild { kind, command_contains } => {
+                        w::Debugger::AttachChild(w::AttachChild { kind, command_contains })
+                    }
                 }),
             })
             .collect()
@@ -1896,13 +1703,9 @@ pub mod __rt {
                 env: e.launch.env,
                 debugger: e.launch.debugger.map(|d| match d {
                     crate::Debugger::Launch { language } => w_launch::Debugger::Launch(language),
-                    crate::Debugger::AttachChild {
-                        kind,
-                        command_contains,
-                    } => w_launch::Debugger::AttachChild(w_launch::AttachChild {
-                        kind,
-                        command_contains,
-                    }),
+                    crate::Debugger::AttachChild { kind, command_contains } => {
+                        w_launch::Debugger::AttachChild(w_launch::AttachChild { kind, command_contains })
+                    }
                 }),
                 output_mode: match e.output_mode {
                     crate::OutputMode::Pipes => WitMode::Pipes,
@@ -1926,14 +1729,8 @@ pub mod __rt {
         let location = |l: crate::Location| b::types::Location {
             path: l.path,
             range: b::types::Range {
-                start: b::types::Position {
-                    line: l.range.start.line,
-                    character: l.range.start.character,
-                },
-                end: b::types::Position {
-                    line: l.range.end.line,
-                    character: l.range.end.character,
-                },
+                start: b::types::Position { line: l.range.start.line, character: l.range.start.character },
+                end: b::types::Position { line: l.range.end.line, character: l.range.end.character },
             },
         };
         let start = |v: crate::TestStart| w::TestStart {
@@ -1947,10 +1744,7 @@ pub mod __rt {
             .map(|event| match event {
                 E::SuiteStarted(v) => w::TestEvent::SuiteStarted(start(v)),
                 E::TestStarted(v) => w::TestEvent::TestStarted(start(v)),
-                E::Passed(v) => w::TestEvent::Passed(w::TestPassed {
-                    id: v.id,
-                    duration_ms: v.duration_ms,
-                }),
+                E::Passed(v) => w::TestEvent::Passed(w::TestPassed { id: v.id, duration_ms: v.duration_ms }),
                 E::Failed(v) => w::TestEvent::Failed(w::TestFailed {
                     id: v.id,
                     duration_ms: v.duration_ms,
@@ -1959,22 +1753,14 @@ pub mod __rt {
                     actual: v.actual,
                     location: v.location.map(location),
                 }),
-                E::Skipped(v) => w::TestEvent::Skipped(w::TestSkipped {
-                    id: v.id,
-                    reason: v.reason,
-                }),
-                E::Output(v) => w::TestEvent::Output(w::TestOutput {
-                    id: v.id,
-                    text: v.text,
-                }),
+                E::Skipped(v) => w::TestEvent::Skipped(w::TestSkipped { id: v.id, reason: v.reason }),
+                E::Output(v) => w::TestEvent::Output(w::TestOutput { id: v.id, text: v.text }),
                 E::Other { kind, data } => w::TestEvent::Other(b::types::Extension { kind, data }),
             })
             .collect()
     }
 
-    pub fn modify_project_view_children<
-        T: Plugin + crate::project_view::ProjectViewProvider + Default,
-    >(
+    pub fn modify_project_view_children<T: Plugin + crate::project_view::ProjectViewProvider + Default>(
         view_id: String,
         parent: b::project_view_types::NativeNode,
         children: Vec<b::project_view_types::NativeNode>,
@@ -1995,9 +1781,7 @@ pub mod __rt {
         };
         let children: Vec<_> = children.into_iter().map(native).collect();
         let ctx = Invocation::__new(ctx);
-        let result = with::<T, _>(|p| {
-            p.modify_children(&view_id, &native(parent), &children, &settings, &ctx)
-        })?;
+        let result = with::<T, _>(|p| p.modify_children(&view_id, &native(parent), &children, &settings, &ctx))?;
         Some(
             result
                 .into_iter()
@@ -2020,10 +1804,7 @@ pub mod __rt {
         query: String,
         limit: u32,
         ctx: &b::invocation::Invocation,
-    ) -> Result<
-        crate::search_bindings::exports::openidea::plugin::search_provider::SearchPage,
-        b::types::Error,
-    > {
+    ) -> Result<crate::search_bindings::exports::openidea::plugin::search_provider::SearchPage, b::types::Error> {
         use crate::search::SearchTarget;
         use crate::search_bindings::exports::openidea::plugin::search_provider as w;
         let ctx = Invocation::__new(ctx);
@@ -2039,9 +1820,7 @@ pub mod __rt {
                         description: i.description,
                         target: match i.target {
                             SearchTarget::Location(l) => w::SearchTarget::Location(loc(l)),
-                            SearchTarget::Command { id, arg } => {
-                                w::SearchTarget::Command(w::SearchCommand { id, arg })
-                            }
+                            SearchTarget::Command { id, arg } => w::SearchTarget::Command(w::SearchCommand { id, arg }),
                         },
                     })
                     .collect(),
@@ -2051,10 +1830,8 @@ pub mod __rt {
 
     pub fn endpoints<T: Plugin + crate::endpoints::EndpointsProvider + Default>(
         ctx: &b::invocation::Invocation,
-    ) -> Result<
-        Vec<crate::endpoints_bindings::exports::openidea::plugin::endpoints_provider::Endpoint>,
-        b::types::Error,
-    > {
+    ) -> Result<Vec<crate::endpoints_bindings::exports::openidea::plugin::endpoints_provider::Endpoint>, b::types::Error>
+    {
         use crate::endpoints_bindings::exports::openidea::plugin::endpoints_provider as w;
         let ctx = Invocation::__new(ctx);
         with::<T, _>(|p| p.endpoints(&ctx))
@@ -2077,8 +1854,7 @@ pub mod __rt {
         view: String,
         key: String,
         ctx: &b::invocation::Invocation,
-    ) -> Result<Vec<crate::details_bindings::openidea::plugin::detail_types::Tab>, b::types::Error>
-    {
+    ) -> Result<Vec<crate::details_bindings::openidea::plugin::detail_types::Tab>, b::types::Error> {
         use crate::details as s;
         use crate::details_bindings::openidea::plugin::detail_types as w;
         let ctx = Invocation::__new(ctx);
@@ -2094,18 +1870,12 @@ pub mod __rt {
                     toggles: log
                         .toggles
                         .into_iter()
-                        .map(|t| w::LogToggle {
-                            id: t.id,
-                            label: t.label,
-                            args: t.args,
-                        })
+                        .map(|t| w::LogToggle { id: t.id, label: t.label, args: t.args })
                         .collect(),
                 }),
             },
         };
-        with::<T, _>(|p| p.detail(&view, &key, &ctx))
-            .map(|tabs| tabs.into_iter().map(tab).collect())
-            .map_err(error_out)
+        with::<T, _>(|p| p.detail(&view, &key, &ctx)).map(|tabs| tabs.into_iter().map(tab).collect()).map_err(error_out)
     }
 
     pub fn commit_check<T: Plugin + crate::commit::CommitChecks + Default>(
@@ -2113,9 +1883,7 @@ pub mod __rt {
         draft: b::commit::CommitDraft,
         ctx: &b::invocation::Invocation,
     ) -> Result<
-        Vec<
-            crate::commit_checks_bindings::exports::openidea::plugin::commit_checker::CommitProblem,
-        >,
+        Vec<crate::commit_checks_bindings::exports::openidea::plugin::commit_checker::CommitProblem>,
         b::types::Error,
     > {
         use crate::commit_checks_bindings::exports::openidea::plugin::commit_checker as w;
@@ -2125,10 +1893,7 @@ pub mod __rt {
             .map(|problems| {
                 problems
                     .into_iter()
-                    .map(|p| w::CommitProblem {
-                        message: p.message,
-                        location: p.location.map(loc),
-                    })
+                    .map(|p| w::CommitProblem { message: p.message, location: p.location.map(loc) })
                     .collect()
             })
             .map_err(error_out)
@@ -2147,26 +1912,16 @@ pub mod __rt {
             vt::ViewEvent::Expand(k) => v::ViewEvent::Expand(k),
             vt::ViewEvent::Collapse(k) => v::ViewEvent::Collapse(k),
             vt::ViewEvent::Field((k, value)) => v::ViewEvent::Field(k, value),
-            vt::ViewEvent::Cell(c) => v::ViewEvent::Cell {
-                row: c.row,
-                column: c.column,
-                value: c.value,
-            },
+            vt::ViewEvent::Cell(c) => v::ViewEvent::Cell { row: c.row, column: c.column, value: c.value },
             vt::ViewEvent::InsertRow(r) => v::ViewEvent::InsertRow(r),
             vt::ViewEvent::DeleteRows(r) => v::ViewEvent::DeleteRows(r),
             vt::ViewEvent::Message(m) => v::ViewEvent::Message(m),
-            vt::ViewEvent::Other(x) => v::ViewEvent::Other {
-                kind: x.kind,
-                data: x.data,
-            },
+            vt::ViewEvent::Other(x) => v::ViewEvent::Other { kind: x.kind, data: x.data },
         };
         with::<T, _>(|p| p.handle(&view, event, &ctx)).map_err(error_out)
     }
 
-    pub fn handle_events<T: Plugin + Default>(
-        events: Vec<b::events::Event>,
-        ctx: &b::invocation::Invocation,
-    ) {
+    pub fn handle_events<T: Plugin + Default>(events: Vec<b::events::Event>, ctx: &b::invocation::Invocation) {
         let events: Vec<crate::Event> = events.into_iter().map(crate::host::__event).collect();
         let ctx = Invocation::__new(ctx);
         with::<T, _>(|p| p.handle_events(&events, &ctx))
@@ -2176,24 +1931,14 @@ pub mod __rt {
         u32::try_from(n).unwrap_or(u32::MAX)
     }
 
-    pub fn highlights<T: Plugin + SyntaxProvider + Default>(
-        language: &str,
-        text: &str,
-    ) -> Vec<wit::Token> {
+    pub fn highlights<T: Plugin + SyntaxProvider + Default>(language: &str, text: &str) -> Vec<wit::Token> {
         with::<T, _>(|p| p.highlights(language, text))
             .into_iter()
-            .map(|t| wit::Token {
-                start: offset(t.range.start),
-                end: offset(t.range.end),
-                kind: t.kind.name().into(),
-            })
+            .map(|t| wit::Token { start: offset(t.range.start), end: offset(t.range.end), kind: t.kind.name().into() })
             .collect()
     }
 
-    pub fn outline<T: Plugin + SyntaxProvider + Default>(
-        language: &str,
-        text: &str,
-    ) -> Vec<wit::Symbol> {
+    pub fn outline<T: Plugin + SyntaxProvider + Default>(language: &str, text: &str) -> Vec<wit::Symbol> {
         with::<T, _>(|p| p.outline(language, text))
             .into_iter()
             .map(|s| wit::Symbol {
@@ -2209,10 +1954,7 @@ pub mod __rt {
             .collect()
     }
 
-    pub fn folding<T: Plugin + SyntaxProvider + Default>(
-        language: &str,
-        text: &str,
-    ) -> Vec<wit::Fold> {
+    pub fn folding<T: Plugin + SyntaxProvider + Default>(language: &str, text: &str) -> Vec<wit::Fold> {
         with::<T, _>(|p| p.folding(language, text))
             .into_iter()
             .map(|f| wit::Fold {
@@ -2243,7 +1985,7 @@ pub mod run_configurations_bindings {
 pub mod launch_configurations_bindings {
     wit_bindgen::generate!({ world: "launch-configurations-provider", path: "wit", pub_export_macro: true,
         export_macro_name: "__export_launch_configurations_world", default_bindings_module: "openidea_plugin::launch_configurations_bindings",
-        with: { "openidea:plugin/types@1.21.0": crate::bindings::openidea::plugin::types },
+        with: { "openidea:plugin/types@1.22.0": crate::bindings::openidea::plugin::types },
     });
 }
 #[cfg(target_arch = "wasm32")]
@@ -2252,8 +1994,8 @@ pub mod execution_configurations_bindings {
     wit_bindgen::generate!({ world: "execution-configurations-provider", path: "wit", pub_export_macro: true,
         export_macro_name: "__export_execution_configurations_world", default_bindings_module: "openidea_plugin::execution_configurations_bindings",
         with: {
-            "openidea:plugin/types@1.21.0": crate::bindings::openidea::plugin::types,
-            "openidea:plugin/run@1.21.0": crate::bindings::openidea::plugin::run,
+            "openidea:plugin/types@1.22.0": crate::bindings::openidea::plugin::types,
+            "openidea:plugin/run@1.22.0": crate::bindings::openidea::plugin::run,
         },
     });
 }
@@ -2262,7 +2004,7 @@ pub mod execution_configurations_bindings {
 pub mod test_results_bindings {
     wit_bindgen::generate!({ world: "test-results-provider", path: "wit", pub_export_macro: true,
         export_macro_name: "__export_tests_world", default_bindings_module: "openidea_plugin::test_results_bindings",
-        with: { "openidea:plugin/types@1.21.0": crate::bindings::openidea::plugin::types },
+        with: { "openidea:plugin/types@1.22.0": crate::bindings::openidea::plugin::types },
     });
 }
 #[doc(hidden)]
@@ -2330,7 +2072,7 @@ pub mod language_features;
 pub mod language_features_bindings {
     wit_bindgen::generate!({world: "editor-language-features", path: "wit", pub_export_macro: true,
         export_macro_name: "__export_language_features_world", default_bindings_module: "openidea_plugin::language_features_bindings",
-        with: { "openidea:plugin/types@1.21.0": crate::bindings::openidea::plugin::types },
+        with: { "openidea:plugin/types@1.22.0": crate::bindings::openidea::plugin::types },
     });
 }
 
@@ -2365,7 +2107,7 @@ fn gutter_actions(doc: $crate::language_features_bindings::exports::openidea::pl
 pub mod injections_bindings {
     wit_bindgen::generate!({world: "language-injections", path: "wit", pub_export_macro: true,
         export_macro_name: "__export_injections_world", default_bindings_module: "openidea_plugin::injections_bindings",
-        with: { "openidea:plugin/types@1.21.0": crate::bindings::openidea::plugin::types },
+        with: { "openidea:plugin/types@1.22.0": crate::bindings::openidea::plugin::types },
     });
 }
 
@@ -2395,8 +2137,8 @@ pub mod mcp_bindings {
     wit_bindgen::generate!({ world: "mcp-tools", path: "wit", pub_export_macro: true,
         export_macro_name: "__export_mcp_world", default_bindings_module: "openidea_plugin::mcp_bindings",
         with: {
-            "openidea:plugin/types@1.21.0": crate::bindings::openidea::plugin::types,
-            "openidea:plugin/invocation@1.21.0": crate::bindings::openidea::plugin::invocation,
+            "openidea:plugin/types@1.22.0": crate::bindings::openidea::plugin::types,
+            "openidea:plugin/invocation@1.22.0": crate::bindings::openidea::plugin::invocation,
         },
     });
 }

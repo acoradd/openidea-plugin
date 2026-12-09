@@ -67,19 +67,7 @@ pub enum NotificationLevel {
 }
 
 /// 0-based line and UTF-16 code unit column (as in the editor and LSP).
-#[derive(
-    Clone,
-    Copy,
-    Debug,
-    Default,
-    PartialEq,
-    Eq,
-    PartialOrd,
-    Ord,
-    Hash,
-    serde::Serialize,
-    serde::Deserialize,
-)]
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord, Hash, serde::Serialize, serde::Deserialize)]
 pub struct Position {
     pub line: u32,
     pub character: u32,
@@ -92,19 +80,7 @@ impl Position {
 }
 
 /// Half-open range; a cursor is an empty range.
-#[derive(
-    Clone,
-    Copy,
-    Debug,
-    Default,
-    PartialEq,
-    Eq,
-    PartialOrd,
-    Ord,
-    Hash,
-    serde::Serialize,
-    serde::Deserialize,
-)]
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord, Hash, serde::Serialize, serde::Deserialize)]
 pub struct Range {
     pub start: Position,
     pub end: Position,
@@ -181,12 +157,7 @@ pub struct StatusItem {
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum StatusMenuEntry {
     /// Runs one of the plugin's commands, with `argument`, when chosen.
-    Action {
-        label: String,
-        description: Option<String>,
-        command: String,
-        argument: Option<String>,
-    },
+    Action { label: String, description: Option<String>, command: String, argument: Option<String> },
     /// A line between groups of actions.
     Separator,
     /// A caption above a group.
@@ -196,12 +167,7 @@ pub enum StatusMenuEntry {
 impl StatusMenuEntry {
     /// An action labelled `label` that runs the plugin command `command`.
     pub fn action(label: impl Into<String>, command: impl Into<String>) -> Self {
-        Self::Action {
-            label: label.into(),
-            description: None,
-            command: command.into(),
-            argument: None,
-        }
+        Self::Action { label: label.into(), description: None, command: command.into(), argument: None }
     }
     /// Sets an action's secondary text (a URL, a path); other entries are returned unchanged.
     pub fn with_description(mut self, text: impl Into<String>) -> Self {
@@ -261,11 +227,7 @@ pub struct PickItem {
 
 impl PickItem {
     pub fn new(key: &str, label: &str) -> Self {
-        Self {
-            key: key.to_owned(),
-            label: label.to_owned(),
-            description: None,
-        }
+        Self { key: key.to_owned(), label: label.to_owned(), description: None }
     }
 
     pub fn description(mut self, description: &str) -> Self {
@@ -439,8 +401,7 @@ pub struct Contribution {
 impl Contribution {
     /// Decodes [`data`](Self::data) into the plugin's own type.
     pub fn parse<T: serde::de::DeserializeOwned>(&self) -> Result<T, Error> {
-        serde_json::from_str(&self.data)
-            .map_err(|e| Error::Invalid(format!("contribution of {}: {e}", self.plugin)))
+        serde_json::from_str(&self.data).map_err(|e| Error::Invalid(format!("contribution of {}: {e}", self.plugin)))
     }
 }
 
@@ -559,22 +520,13 @@ impl DocumentChanged {
             .iter()
             .map(|change| {
                 if change.from > change.to {
-                    return Err(Error::Invalid(
-                        "document change has a reversed range".into(),
-                    ));
+                    return Err(Error::Invalid("document change has a reversed range".into()));
                 }
-                let start =
-                    crate::text::position_utf16(&document.text, change.from).ok_or_else(|| {
-                        Error::Invalid("document change starts outside the document".into())
-                    })?;
-                let end =
-                    crate::text::position_utf16(&document.text, change.to).ok_or_else(|| {
-                        Error::Invalid("document change ends outside the document".into())
-                    })?;
-                Ok(TextEdit {
-                    range: Range::new(start, end),
-                    text: change.insert.clone(),
-                })
+                let start = crate::text::position_utf16(&document.text, change.from)
+                    .ok_or_else(|| Error::Invalid("document change starts outside the document".into()))?;
+                let end = crate::text::position_utf16(&document.text, change.to)
+                    .ok_or_else(|| Error::Invalid("document change ends outside the document".into()))?;
+                Ok(TextEdit { range: Range::new(start, end), text: change.insert.clone() })
             })
             .collect()
     }
@@ -644,10 +596,7 @@ pub struct SubscriptionOptions {
 
 impl SubscriptionOptions {
     pub fn new(globs: impl IntoIterator<Item = impl Into<String>>) -> Self {
-        Self {
-            globs: globs.into_iter().map(Into::into).collect(),
-            debounce_ms: None,
-        }
+        Self { globs: globs.into_iter().map(Into::into).collect(), debounce_ms: None }
     }
 
     pub fn with_debounce_ms(mut self, debounce_ms: u32) -> Self {
@@ -835,20 +784,11 @@ pub struct HttpRequest {
 
 impl HttpRequest {
     pub fn get(url: &str) -> Self {
-        Self {
-            method: "GET".into(),
-            url: url.into(),
-            ..Self::default()
-        }
+        Self { method: "GET".into(), url: url.into(), ..Self::default() }
     }
 
     pub fn post(url: &str, body: impl Into<Vec<u8>>) -> Self {
-        Self {
-            method: "POST".into(),
-            url: url.into(),
-            body: Some(body.into()),
-            ..Self::default()
-        }
+        Self { method: "POST".into(), url: url.into(), body: Some(body.into()), ..Self::default() }
     }
 
     pub fn header(mut self, name: &str, value: &str) -> Self {
@@ -886,20 +826,10 @@ mod tests {
     #[test]
     fn names_the_ide_uses() {
         assert_eq!(EventKind::ActionPerformed.name(), "action-performed");
-        assert_eq!(
-            ActionSource::parse("context-menu"),
-            ActionSource::ContextMenu
-        );
-        assert_eq!(
-            ActionSource::parse("pen"),
-            ActionSource::Other,
-            "a source of a newer IDE"
-        );
+        assert_eq!(ActionSource::parse("context-menu"), ActionSource::ContextMenu);
+        assert_eq!(ActionSource::parse("pen"), ActionSource::Other, "a source of a newer IDE");
         let d = Diagnostic::new(Range::default(), Severity::Hint, "m").code("c");
-        assert_eq!(
-            (d.code.as_deref(), d.unnecessary, d.related.len()),
-            (Some("c"), false, 0)
-        );
+        assert_eq!((d.code.as_deref(), d.unnecessary, d.related.len()), (Some("c"), false, 0));
     }
 
     #[test]
@@ -908,54 +838,26 @@ mod tests {
             "document-changed".into(),
             r#"{"path":"/p/a.rs","baseVersion":7,"version":8,"changes":[{"from":1,"to":2,"insert":"x"}]}"#.into(),
         );
-        assert!(matches!(
-            change,
-            Event::DocumentChanged(DocumentChanged {
-                base_version: 7,
-                project: None,
-                ..
-            })
-        ));
+        assert!(matches!(change, Event::DocumentChanged(DocumentChanged { base_version: 7, project: None, .. })));
         let change = Event::from_other(
             "document-changed".into(),
             r#"{"path":"a.rs","project":"/p","baseVersion":7,"version":8,"changes":[]}"#.into(),
         );
-        assert!(
-            matches!(change, Event::DocumentChanged(DocumentChanged { project: Some(ref p), .. }) if p == "/p")
-        );
-        let ready = Event::from_other(
-            "websocket-ready".into(),
-            r#"{"pluginId":"collab","connection":42}"#.into(),
-        );
-        assert_eq!(
-            ready,
-            Event::WebSocketReady(WebSocketReady {
-                plugin_id: "collab".into(),
-                connection: 42
-            })
-        );
+        assert!(matches!(change, Event::DocumentChanged(DocumentChanged { project: Some(ref p), .. }) if p == "/p"));
+        let ready = Event::from_other("websocket-ready".into(), r#"{"pluginId":"collab","connection":42}"#.into());
+        assert_eq!(ready, Event::WebSocketReady(WebSocketReady { plugin_id: "collab".into(), connection: 42 }));
 
-        let document = Document {
-            version: 7,
-            text: "a😀b".into(),
-        };
+        let document = Document { version: 7, text: "a😀b".into() };
         let change = DocumentChanged {
             path: "/p/a.rs".into(),
             project: None,
             base_version: 7,
             version: 8,
-            changes: vec![DocumentTextChange {
-                from: 1,
-                to: 3,
-                insert: "x".into(),
-            }],
+            changes: vec![DocumentTextChange { from: 1, to: 3, insert: "x".into() }],
         };
         assert_eq!(
             change.text_edits(&document).unwrap(),
-            [TextEdit {
-                range: Range::new(Position::new(0, 1), Position::new(0, 3)),
-                text: "x".into()
-            }]
+            [TextEdit { range: Range::new(Position::new(0, 1), Position::new(0, 3)), text: "x".into() }]
         );
     }
 }
@@ -970,11 +872,7 @@ pub struct NotificationAction {
 impl NotificationAction {
     /// A button labelled `label`, invoking the plugin command `command`.
     pub fn new(label: impl Into<String>, command: impl Into<String>) -> Self {
-        Self {
-            label: label.into(),
-            command: command.into(),
-            argument: None,
-        }
+        Self { label: label.into(), command: command.into(), argument: None }
     }
     /// Passes this text to the command when selected.
     pub fn argument(mut self, argument: impl Into<String>) -> Self {

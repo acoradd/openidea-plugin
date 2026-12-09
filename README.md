@@ -1,6 +1,6 @@
 # Plugins OpenIDEA
 
-Plugins pour [OpenIDEA](https://github.com/l0ng-ai/openidea) (API 1.21, OpenIDEA 0.1.58 et plus), écrits en Rust et compilés en WebAssembly.
+Plugins pour [OpenIDEA](https://github.com/l0ng-ai/openidea) (API 1.22, OpenIDEA 0.1.59 et plus), écrits en Rust et compilés en WebAssembly.
 
 | | Plugin | Identifiant | Rôle |
 | --- | --- | --- | --- |
@@ -11,7 +11,7 @@ Plugins pour [OpenIDEA](https://github.com/l0ng-ai/openidea) (API 1.21, OpenIDEA
 
 ```
 ├── Cargo.toml              workspace Cargo
-├── sdk/openidea-plugin/    SDK des plugins, copié depuis OpenIDEA (tag v0.1.58)
+├── sdk/openidea-plugin/    SDK des plugins, copié depuis OpenIDEA (tag v0.1.59)
 ├── crates/java-parser/     parseur Java tolérant, partagé par les plugins
 ├── plugins/<nom>/          un plugin : plugin.toml, src/, icons/, README.md
 ├── build.ps1 / build.sh    compilation et création des paquets .oiplugin
@@ -66,7 +66,7 @@ Les deux derniers affichent les diagnostics que le plugin produirait sur chaque 
 
 ## Mettre à jour le SDK
 
-Remplacer `sdk/openidea-plugin/` par le dossier `sdk/rust/openidea-plugin` du tag OpenIDEA visé, retirer la section `[workspace]` et les `[dev-dependencies]` de son `Cargo.toml`, puis adapter `engines.openidea` dans chaque `plugin.toml`.
+Remplacer `sdk/openidea-plugin/` par le dossier `sdk/rust/openidea-plugin` du tag OpenIDEA visé, retirer la section `[workspace]` et les `[dev-dependencies]` de son `Cargo.toml`, puis adapter `engines.openidea` dans chaque `plugin.toml`. Ne pas reformater ces fichiers : la CI ne vérifie le formatage que de nos crates, pour que le SDK reste identique à celui d'OpenIDEA.
 
 ## Licence
 
