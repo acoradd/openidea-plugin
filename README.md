@@ -75,9 +75,14 @@ Pour signer en local : `SIGNING_KEY=acoradd.key OPENIDEA_PLUGIN=./openidea-plugi
 
 ## Publier une version
 
-1. Monter `version` dans `plugins/<nom>/plugin.toml`.
-2. Créer et pousser un tag `<nom>-v<version>`, par exemple `git tag mapstruct-v0.1.1 && git push --tags`.
-3. La CI GitHub vérifie que le tag correspond à la version du `plugin.toml`, compile le plugin, le signe, le vérifie avec `openidea-plugin check` et attache le `.oiplugin` à une release GitHub.
+1. Créer et pousser un tag `<nom>-v<version>`, par exemple :
+   ```sh
+   git tag mapstruct-v0.1.2
+   git push origin mapstruct-v0.1.2
+   ```
+2. La CI GitHub prend la version dans le tag et l'écrit dans le `plugin.toml` du paquet, puis compile le plugin, le signe, le vérifie avec `openidea-plugin check` et attache le `.oiplugin` à une release GitHub.
+
+La `version` des `plugin.toml` du dépôt ne sert qu'aux builds locaux : inutile de la modifier pour publier.
 
 ## Ajouter un plugin
 

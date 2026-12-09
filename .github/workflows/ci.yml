@@ -37,15 +37,19 @@ jobs:
       - name: Tests
         run: cargo test --workspace
 
-      - name: Plugin de la version
+      - name: Plugin et version du tag
         if: startsWith(github.ref, 'refs/tags/')
         run: |
           plugin="${GITHUB_REF_NAME%-v*}"
           version="${GITHUB_REF_NAME##*-v}"
           manifest="plugins/$plugin/plugin.toml"
-          test -f "$manifest" || { echo "::error::Aucun plugin « $plugin »"; exit 1; }
-          declared=$(sed -n 's/^version = "\(.*\)"/\1/p' "$manifest" | head -1)
-          [ "$declared" = "$version" ] || { echo "::error::$manifest déclare $declared, le tag $version"; exit 1; }
+          test -f "$manifest" || { echo "::error::Aucun plugin « $plugin » (tag $GITHUB_REF_NAME)"; exit 1; }
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]] \
+            || { echo "::error::Version « $version » invalide : attendu X.Y.Z (tag <plugin>-vX.Y.Z)"; exit 1; }
+          # La version du paquet est celle du tag, quelle que soit celle du dépôt.
+          sed -i "0,/^version = \".*\"/s//version = \"$version\"/" "$manifest"
+          grep -q "^version = \"$version\"" "$manifest" || { echo "::error::Version non appliquée à $manifest"; exit 1; }
+          echo "Version $version appliquée à $manifest"
           echo "PLUGIN=$plugin" >> "$GITHUB_ENV"
 
       - name: Outil openidea-plugin
