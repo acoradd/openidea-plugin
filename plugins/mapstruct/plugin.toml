@@ -1,0 +1,19 @@
+id = "acoradd.mapstruct"
+name = "MapStruct Support"
+version = "0.1.1"
+description = "MapStruct dans les mappers Java : complétion des propriétés dans @Mapping(target/source), chemins imbriqués compris, Go to Definition vers le getter, le setter ou le champ, avertissement sur les propriétés cible non mappées (unmappedTargetPolicy et @MapperConfig respectés) avec un quick fix qui les ignore, et erreur sur les propriétés inconnues. Comprend les getters/setters, les records, les constructeurs, l'héritage et Lombok (@Data, @Value, @Getter, @Setter, @Builder)."
+authors = ["acoradd"]
+license = "Apache-2.0"
+categories = ["frameworks"]
+engines.openidea = "^1.21"
+wasm = "dist/plugin.wasm"
+icon = "icons/mapstruct.svg"
+icon-dark = "icons/mapstruct_dark.svg"
+activation = ["on-language:java"]
+
+[capabilities]
+required = ["project.read"]
+
+[[contributes.providers]]
+kinds = ["definition", "completion", "code-actions", "diagnostics"]
+languages = ["java"]

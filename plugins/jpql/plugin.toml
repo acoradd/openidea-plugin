@@ -1,0 +1,19 @@
+id = "acoradd.jpql"
+name = "JPQL Support (Spring Data JPA)"
+version = "0.1.1"
+description = "JPQL / HQL dans les @Query de Spring Data JPA et les @NamedQuery : complétion des entités, des attributs (chemins, relations, embeddables et superclasses compris) et des :paramètres, Go to Definition, erreurs sur les entités, attributs et paramètres inconnus, avertissement sur les @Param inutilisés. Les requêtes natives ne sont pas analysées."
+authors = ["acoradd"]
+license = "Apache-2.0"
+categories = ["frameworks"]
+engines.openidea = "^1.21"
+wasm = "dist/plugin.wasm"
+icon = "icons/jpql.svg"
+icon-dark = "icons/jpql_dark.svg"
+activation = ["on-language:java"]
+
+[capabilities]
+required = ["project.read", "events"]
+
+[[contributes.providers]]
+kinds = ["definition", "completion", "diagnostics"]
+languages = ["java"]
