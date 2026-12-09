@@ -35,7 +35,7 @@ Si PowerShell refuse le script parce qu'il n'est pas signé (dépôt télécharg
 
 ## Installer
 
-*Paramètres → Plugins → ⚙ → Install Plugin from Package File…*, puis choisir le `.oiplugin`. Les paquets ne sont pas signés : OpenIDEA affiche un avertissement à l'installation.
+*Paramètres → Plugins → ⚙ → Install Plugin from Package File…*, puis choisir le `.oiplugin`. Les paquets des releases GitHub sont signés. Ceux construits en local ne le sont pas : OpenIDEA affiche alors un avertissement à l'installation.
 
 ## Tests
 
@@ -53,11 +53,31 @@ EXAMPLES_DIR=/chemin/projet cargo test --release -p openidea-plugin-acoradd-jpql
 
 Les deux derniers affichent les diagnostics que le plugin produirait sur chaque fichier du projet : pratique pour repérer les faux positifs.
 
+## Signature des paquets
+
+Les paquets des releases sont signés par la CI GitHub avec la clé de l'éditeur `acoradd`.
+
+Clé publique de l'éditeur `acoradd` : `15DRbdyAgtgiMAmNEotucKevmsaKs4sDZhXmABlp3T8=` Les builds locaux et ceux des pull requests ne sont pas signés.
+
+Mise en place, une seule fois :
+
+1. Récupérer l'outil `openidea-plugin` (Linux, par exemple dans WSL) et créer la clé :
+   ```sh
+   curl -fsSL https://github.com/l0ng-ai/openidea/releases/download/v0.1.59/openidea-plugin-linux-x86_64.gz | gunzip > openidea-plugin
+   chmod +x openidea-plugin
+   ./openidea-plugin keygen acoradd.key
+   ```
+   La commande affiche la **clé publique** : c'est elle qu'on enregistre avec l'éditeur `acoradd` dans le registre ou dans une marketplace.
+2. Sur GitHub : *Settings → Secrets and variables → Actions → New repository secret*, nom `OPENIDEA_SIGNING_KEY`, valeur : le contenu du fichier `acoradd.key`.
+3. Ranger `acoradd.key` en lieu sûr, hors du dépôt (un gestionnaire de mots de passe). Sans elle, impossible de publier une mise à jour que les installations existantes acceptent sans confirmation.
+
+Pour signer en local : `SIGNING_KEY=acoradd.key OPENIDEA_PLUGIN=./openidea-plugin ./build.sh`.
+
 ## Publier une version
 
 1. Monter `version` dans `plugins/<nom>/plugin.toml`.
 2. Créer et pousser un tag `<nom>-v<version>`, par exemple `git tag mapstruct-v0.1.1 && git push --tags`.
-3. La CI GitHub vérifie que le tag correspond à la version du `plugin.toml`, compile le plugin et attache le `.oiplugin` à une release GitHub.
+3. La CI GitHub vérifie que le tag correspond à la version du `plugin.toml`, compile le plugin, le signe, le vérifie avec `openidea-plugin check` et attache le `.oiplugin` à une release GitHub.
 
 ## Ajouter un plugin
 
