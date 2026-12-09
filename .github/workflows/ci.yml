@@ -1,0 +1,87 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    # Une version : <plugin>-v<version>, par exemple mapstruct-v0.1.1
+    tags: ["*-v*"]
+  pull_request:
+
+permissions:
+  contents: write
+
+env:
+  # Version d'OpenIDEA dont on prend l'outil openidea-plugin (vérification et signature).
+  OPENIDEA_VERSION: v0.1.59
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-wasip2
+          components: clippy, rustfmt
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Format
+        # Le SDK copié dans sdk/ garde le formatage du projet OpenIDEA.
+        run: cargo fmt --check -p java-parser -p openidea-plugin-acoradd-mapstruct -p openidea-plugin-acoradd-jpql
+
+      - name: Lint
+        run: cargo clippy --workspace --all-targets -- -D warnings
+
+      - name: Tests
+        run: cargo test --workspace
+
+      - name: Plugin de la version
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          plugin="${GITHUB_REF_NAME%-v*}"
+          version="${GITHUB_REF_NAME##*-v}"
+          manifest="plugins/$plugin/plugin.toml"
+          test -f "$manifest" || { echo "::error::Aucun plugin « $plugin »"; exit 1; }
+          declared=$(sed -n 's/^version = "\(.*\)"/\1/p' "$manifest" | head -1)
+          [ "$declared" = "$version" ] || { echo "::error::$manifest déclare $declared, le tag $version"; exit 1; }
+          echo "PLUGIN=$plugin" >> "$GITHUB_ENV"
+
+      - name: Outil openidea-plugin
+        run: |
+          curl -fsSL "https://github.com/l0ng-ai/openidea/releases/download/${OPENIDEA_VERSION}/openidea-plugin-linux-x86_64.gz" \
+            | gunzip > "$RUNNER_TEMP/openidea-plugin"
+          chmod +x "$RUNNER_TEMP/openidea-plugin"
+          echo "OPENIDEA_PLUGIN=$RUNNER_TEMP/openidea-plugin" >> "$GITHUB_ENV"
+
+      - name: Clé de signature
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          KEY: ${{ secrets.OPENIDEA_SIGNING_KEY }}
+        run: |
+          [ -n "$KEY" ] || { echo "::error::Le secret OPENIDEA_SIGNING_KEY n'est pas défini"; exit 1; }
+          printf '%s' "$KEY" | tr -d '\r\n ' > "$RUNNER_TEMP/signing.key"
+          chmod 600 "$RUNNER_TEMP/signing.key"
+          echo "SIGNING_KEY=$RUNNER_TEMP/signing.key" >> "$GITHUB_ENV"
+
+      - name: Build
+        run: ./build.sh ${PLUGIN:-}
+
+      - name: Vérification des paquets
+        run: for f in dist/*.oiplugin; do "$OPENIDEA_PLUGIN" check "$f"; done
+
+      - name: Effacement de la clé
+        if: always()
+        run: rm -f "$RUNNER_TEMP/signing.key"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: plugins
+          path: dist/*.oiplugin
+
+      - name: Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.oiplugin
