@@ -12,7 +12,7 @@ permissions:
 
 env:
   # Version d'OpenIDEA dont on prend l'outil openidea-plugin (vérification et signature).
-  OPENIDEA_VERSION: v0.1.59
+  OPENIDEA_VERSION: v0.1.60
 
 jobs:
   build:
