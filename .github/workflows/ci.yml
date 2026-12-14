@@ -140,7 +140,7 @@ jobs:
           git push -q -f origin "$branch"
 
           title="$id $version"
-          body="Version $version de \`$id\`, construite et signée par GitHub Actions : $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/tag/$GITHUB_REF_NAME"
+          body="Version $version of \`$id\`, built and signed by GitHub Actions: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/tag/$GITHUB_REF_NAME"
           pr=$(gh pr list --repo "$UPSTREAM" --head "$branch" --author acoradd --state open --json number --jq '.[0].number // empty')
           if [ -n "$pr" ]; then
             gh pr edit "$pr" --repo "$UPSTREAM" --title "$title" --body "$body"
