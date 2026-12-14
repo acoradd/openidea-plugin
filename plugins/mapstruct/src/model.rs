@@ -199,8 +199,9 @@ pub fn own_props(t: &TypeDecl, path: &str) -> Vec<Prop> {
                     .strip_prefix("is")
                     .filter(|_| ret == "boolean" || ret == "Boolean")
             });
-            if let Some(bare) = bare.filter(|b| b.chars().next().is_some_and(|c| !c.is_lowercase()))
-            {
+            // Like MapStruct, any name longer than the prefix is an accessor:
+            // `getpName()` reads `pName`.
+            if let Some(bare) = bare.filter(|b| !b.is_empty()) {
                 let name = decapitalize(bare);
                 if name != "class" {
                     merge(
@@ -218,7 +219,12 @@ pub fn own_props(t: &TypeDecl, path: &str) -> Vec<Prop> {
             && let Some(bare) = m
                 .name
                 .strip_prefix("set")
-                .filter(|b| b.chars().next().is_some_and(|c| !c.is_lowercase()))
+                // `setpName(..)` writes `pName`, but MapStruct reads a fluent
+                // `settlementDate(..)` as `settlementDate`, not `tlementDate`.
+                .filter(|b| {
+                    !b.is_empty()
+                        && (ret == "void" || b.chars().next().is_some_and(|c| !c.is_lowercase()))
+                })
         {
             any_setter = true;
             merge(
@@ -439,6 +445,20 @@ mod tests {
         assert_eq!(
             &src[make.declaration(false).unwrap().0..make.declaration(false).unwrap().1],
             "getMake"
+        );
+
+        // Accessors with a lowercase letter after the prefix, as some IDEs
+        // generate them for `pName`; a fluent `settle..` keeps its whole name.
+        let src = "class P { private String pName;\n\
+                   public String getpName() { return pName; } public void setpName(String p) {}\n\
+                   public P settlementDate(String d) { return this; } }";
+        let props = own_props(&parse(src).types[0], "/p/P.java");
+        assert_eq!(names(&props, |p| p.readable), ["pName"]);
+        assert_eq!(names(&props, |p| p.writable), ["pName"]);
+        let p_name = props.iter().find(|p| p.name == "pName").unwrap();
+        assert_eq!(
+            &src[p_name.setter.unwrap().0..p_name.setter.unwrap().1],
+            "setpName"
         );
     }
 
