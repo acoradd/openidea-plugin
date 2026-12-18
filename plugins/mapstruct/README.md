@@ -1,6 +1,6 @@
 # <img src="icons/mapstruct.svg" width="28" align="top"> MapStruct Support pour OpenIDEA
 
-Plugin OpenIDEA (API 1.23, OpenIDEA 0.1.60 et plus) qui apporte le support de MapStruct dans les mappers Java.
+Plugin OpenIDEA (API 1.24, OpenIDEA 0.1.61 et plus) qui apporte le support de MapStruct dans les mappers Java.
 
 ## Fonctions
 

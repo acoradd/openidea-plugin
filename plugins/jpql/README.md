@@ -1,6 +1,6 @@
 # <img src="icons/jpql.svg" width="28" align="top"> JPQL Support pour OpenIDEA
 
-Plugin OpenIDEA (API 1.23, OpenIDEA 0.1.60 et plus) pour le JPQL / HQL des `@Query` de Spring Data JPA et des `@NamedQuery` de JPA. OpenIDEA colore déjà ces requêtes : ce plugin ajoute ce qui demande de connaître les entités.
+Plugin OpenIDEA (API 1.24, OpenIDEA 0.1.61 et plus) pour le JPQL / HQL des `@Query` de Spring Data JPA et des `@NamedQuery` de JPA. OpenIDEA colore déjà ces requêtes : ce plugin ajoute ce qui demande de connaître les entités.
 
 ## Fonctions
 

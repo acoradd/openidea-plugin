@@ -1,6 +1,6 @@
 # Plugins OpenIDEA
 
-Plugins pour [OpenIDEA](https://github.com/l0ng-ai/openidea) (API 1.23, OpenIDEA 0.1.60 et plus), écrits en Rust et compilés en WebAssembly.
+Plugins pour [OpenIDEA](https://github.com/l0ng-ai/openidea) (API 1.24, OpenIDEA 0.1.61 et plus), écrits en Rust et compilés en WebAssembly.
 
 | | Plugin | Identifiant | Rôle |
 | --- | --- | --- | --- |
@@ -11,7 +11,7 @@ Plugins pour [OpenIDEA](https://github.com/l0ng-ai/openidea) (API 1.23, OpenIDEA
 
 ```
 ├── Cargo.toml              workspace Cargo
-├── sdk/openidea-plugin/    SDK des plugins, copié depuis OpenIDEA (tag v0.1.60)
+├── sdk/openidea-plugin/    SDK des plugins, copié depuis OpenIDEA (tag v0.1.61)
 ├── crates/java-parser/     parseur Java tolérant, partagé par les plugins
 ├── plugins/<nom>/          un plugin : plugin.toml, src/, icons/, README.md
 ├── build.ps1 / build.sh    compilation et création des paquets .oiplugin
@@ -63,7 +63,7 @@ Mise en place, une seule fois :
 
 1. Récupérer l'outil `openidea-plugin` (Linux, par exemple dans WSL) et créer la clé :
    ```sh
-   curl -fsSL https://github.com/l0ng-ai/openidea/releases/download/v0.1.60/openidea-plugin-linux-x86_64.gz | gunzip > openidea-plugin
+   curl -fsSL https://github.com/l0ng-ai/openidea/releases/download/v0.1.61/openidea-plugin-linux-x86_64.gz | gunzip > openidea-plugin
    chmod +x openidea-plugin
    ./openidea-plugin keygen acoradd.key
    ```
